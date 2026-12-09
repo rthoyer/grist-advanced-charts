@@ -80,8 +80,9 @@ computed in the viewer's browser, and nothing is ever transmitted to us or anyon
 exception: a **Map** block loads its background tiles from a public tile provider (OpenStreetMap /
 Esri / OpenTopo), so that provider sees the viewer's IP and the viewed area — never any table data.
 The HTML/CSS/JS block runs in a sandboxed frame that cannot reach your document unless you
-switch on its Grist access, and a nested Widget block gets this widget's access, so only add one
-you trust. Each time you click **Edit**, a consent screen states all of this before anything
+switch on its Grist access. Nested widgets (a Widget block, or that block with Grist access) are
+read-only: they read the table chosen for them, and writing to the document or reading other tables
+is blocked. They still receive that table's data, so only add ones you trust. Each time you click **Edit**, a consent screen states all of this before anything
 happens.
 
 ## Documentation

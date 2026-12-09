@@ -1141,8 +1141,8 @@ function openWidgetEditor(block, ctx) {
     el('div', { class: 'ap-trust ap-trust--warn' }, [
       icon('shield'),
       el('div', {}, [
-        el('strong', { text: 'Runs with this dashboard\'s access to your document.' }),
-        el('div', { class: 'ap-muted', text: 'Whatever this dashboard can read, the nested widget can read; if this dashboard can write, so can it. Add only widgets you trust, from an address you know.' }),
+        el('strong', { text: 'Read-only: it sees the table chosen below and nothing else.' }),
+        el('div', { class: 'ap-muted', text: 'Writing to the document and reading other tables are blocked, so a widget that edits data (a kanban, a form…) will not save. It still receives that table\'s data: add only widgets you trust, from an address you know.' }),
       ]),
     ]),
     field('Widget URL', textInput(wb.config.url || '', (v) => { wb.config.url = v.trim(); refreshPreview(); }, { placeholder: 'https://…' }),
@@ -1177,7 +1177,7 @@ function openEmbedEditor(block, ctx) {
       el('div', {}, [
         el('strong', { text: on ? 'Runs as a custom widget, with this dashboard\'s access to your document.' : 'Runs in a sandboxed frame.' }),
         el('div', { class: 'ap-muted', html: on
-          ? 'The Grist plugin API is loaded ahead of your code, so it works exactly as in a widget of your own: call <code>grist.ready({ columns: [&hellip;] })</code>, then <code>grist.onRecords(&hellip;)</code>. Your code can read what this dashboard can read, and write if it can write. You\'re responsible for whatever you put here.'
+          ? 'The Grist plugin API is loaded ahead of your code, so it works exactly as in a widget of your own: call <code>grist.ready({ columns: [&hellip;] })</code>, then <code>grist.onRecords(&hellip;)</code>. Your code can read the table you pick for it; writing to the document and reading other tables are blocked. You\'re responsible for whatever you put here.'
           : 'Your HTML, CSS and JavaScript run isolated from this widget and your Grist data — they can\'t read your tables, this widget\'s settings, or the page around them. You\'re responsible for whatever you put here.' }),
       ]),
     ]));

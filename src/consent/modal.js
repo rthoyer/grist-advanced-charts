@@ -30,6 +30,7 @@ export function showConsent({ docName } = {}) {
           bullet('eye', 'Read your tables', 'with <b>full document access</b>, so you can chart any column from any table.'),
           bullet('save', 'Save your design', 'back into that table, so it reloads next time.'),
           bullet('lock', 'Nothing leaves Grist', 'there is no ANUPRESS server, no analytics, and no third-party calls.'),
+          bullet('shield', 'Nested widgets are read-only', 'a Widget block, or an HTML/CSS/JS block with Grist access, can only read the table chosen for it. Writing to the document and reading other tables are blocked.'),
         ]),
         el('p', { class: 'ap-fineprint', html: 'Grist asked you to allow <b>full document access</b> when this widget was added; creating the table above needs it. If that was declined, set <b>Access level</b> to “Full document access” in the widget panel. You can revoke it any time from the same place.' }),
       ]),
